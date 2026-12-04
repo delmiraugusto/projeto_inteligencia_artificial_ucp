@@ -11,7 +11,9 @@ O que este script faz (em ordem):
   3. Gera uma imagem 256x256 por exemplo em --out/images/<classe>/.
      - GIGO e Montevideu: a imagem inteira, redimensionada.
      - RSU: um RECORTE em volta do objeto (as caixas ocupam em media 1-3% do quadro;
-       a imagem inteira em baixa resolucao nao mostraria o objeto).
+       a imagem inteira em baixa resolucao nao mostraria o objeto) e um recorte mais
+       ABERTO, com mais rua em volta. Para "sem_problema": quadros inteiros sem
+       anotacao e trechos grandes de quadros anotados que nao encostam em nenhuma caixa.
   4. Separa treino / validacao / teste SEM VAZAMENTO:
        - GIGO: o teste oficial do dataset (7 dias de gravacao) vira o nosso teste;
          a validacao sai do treino oficial, separada por DIA de gravacao.
@@ -56,9 +58,12 @@ LIMITES = {
     ("gigo", "sem_problema"): 1300,
     ("gigo", "lixo_acumulado"): 1100,
     ("gigo", "volumosos"): 2000,
-    ("montevideo", "sem_problema"): 900,
+    # Montevideu: todas as fotos. Com mais conteineres LIMPOS do que sujos, "foto de
+    # rua de Montevideu" deixa de significar "lixeira transbordando" (atalho visto em teste
+    # com fotos novas): a rede precisa olhar o conteiner, nao o cenario.
+    ("montevideo", "sem_problema"): None,
     ("montevideo", "lixeira_transbordando"): None,
-    ("rsu", "sem_problema"): None,
+    ("rsu", "sem_problema"): 1500,
     ("rsu", "lixo_acumulado"): 1100,
     ("rsu", "entulho"): None,
     ("rsu", "restos_de_poda"): None,
@@ -331,6 +336,35 @@ def ajustar_a_area_util(janela, util):
     return (nx0, ny0, nx0 + lado, ny0 + lado)
 
 
+def recorte_aberto(caixa):
+    """Janela quadrada bem maior que o objeto (4x, no minimo 80% da altura do quadro).
+
+    Imita a foto de celular tirada de longe, com bastante rua em volta do objeto.
+    """
+    x, y, w, h = caixa
+    lado = min(QUADRO_H, max(4.0 * max(w, h), 0.8 * QUADRO_H))
+    cx, cy = x + w / 2, y + h / 2
+    x0 = min(max(0, cx - lado / 2), QUADRO_W - lado)
+    y0 = min(max(0, cy - lado / 2), QUADRO_H - lado)
+    return (x0, y0, x0 + lado, y0 + lado)
+
+
+def janela_limpa(caixas, rng: random.Random, tentativas: int = 15):
+    """Janela grande (60-85% da altura) que nao encosta em NENHUMA caixa anotada.
+
+    Usada para tirar "rua sem problema" brasileira tambem dos quadros que tem lixo
+    em outro ponto. Fica nos 85% de cima (embaixo aparece o capo do carro).
+    """
+    for _ in range(tentativas):
+        lado = rng.uniform(0.6, 0.85) * QUADRO_H
+        x0 = rng.uniform(0, QUADRO_W - lado)
+        y0 = rng.uniform(0, 0.85 * QUADRO_H - lado)
+        j = (x0, y0, x0 + lado, y0 + lado)
+        if not any(x < j[2] and x + w > j[0] and y < j[3] and y + h > j[1] for _, (x, y, w, h) in caixas):
+            return j
+    return None
+
+
 def centro_dentro(caixa, janela) -> bool:
     x, y, w, h = caixa
     cx, cy = x + w / 2, y + h / 2
@@ -339,7 +373,14 @@ def centro_dentro(caixa, janela) -> bool:
 
 def preparar_rsu(raw: Path, out: Path, rng: random.Random, seed: int) -> list[dict]:
     quadros = carregar_rsu(raw)
-    candidatos = []  # (chave, classe, janela)
+    # Cada candidato: (chave, classe, janela, tipo). Tipos:
+    #   recorte -> janela justa em volta do objeto (ou recorte aleatorio de rua limpa)
+    #   aberto  -> janela larga em volta do objeto, com bastante rua (foto "de longe")
+    #   inteiro -> quadro inteiro de rua sem nenhuma anotacao (vista larga de rua limpa)
+    #   limpo   -> janela grande, sem encostar em nenhuma caixa, de um quadro anotado
+    # Os tipos "aberto", "inteiro" e "limpo" existem porque, sem eles, a rede nunca via
+    # uma rua brasileira inteira e aprendia "rua larga com ceu = Montevideu = lixeira".
+    candidatos = []
     descartes = Counter()
     for chave, q in sorted(quadros.items()):
         if not q["caixas"]:
@@ -350,8 +391,12 @@ def preparar_rsu(raw: Path, out: Path, rng: random.Random, seed: int) -> list[di
             lado = rng.uniform(0.45, 0.85) * QUADRO_H
             x0 = rng.uniform(0, QUADRO_W - lado)
             y0 = rng.uniform(0, topo_util - lado)
-            candidatos.append((chave, "sem_problema", (x0, y0, x0 + lado, y0 + lado)))
+            candidatos.append((chave, "sem_problema", (x0, y0, x0 + lado, y0 + lado), "recorte"))
+            candidatos.append((chave, "sem_problema", (0, 0, QUADRO_W, topo_util), "inteiro"))
             continue
+        j = janela_limpa(q["caixas"], rng)
+        if j is not None:
+            candidatos.append((chave, "sem_problema", j, "limpo"))
         # Um recorte por classe presente no quadro. Tentamos as caixas dessa classe da
         # maior para a menor e ficamos com o primeiro recorte que nao contem o centro
         # de nenhuma caixa de OUTRA classe (senao o rotulo do recorte seria ambiguo).
@@ -367,27 +412,37 @@ def preparar_rsu(raw: Path, out: Path, rng: random.Random, seed: int) -> list[di
             if janela is None:
                 descartes[classe] += 1
                 continue
-            candidatos.append((chave, classe, janela))
+            candidatos.append((chave, classe, janela, "recorte"))
+            aberta = recorte_aberto(caixas_cls[0])
+            if not any(c != classe and centro_dentro(o, aberta) for c, o in q["caixas"]):
+                candidatos.append((chave, classe, aberta, "aberto"))
     print("  RSU: recortes descartados por ambiguidade:", dict(descartes))
+    print("  RSU: candidatos por tipo:", dict(Counter((c[1], c[3]) for c in candidatos)))
 
     selecionados = []
-    for classe in sorted({c for _, c, _ in candidatos}):
+    for classe in sorted({c[1] for c in candidatos}):
         da_classe = [c for c in candidatos if c[1] == classe]
         selecionados += amostrar(da_classe, LIMITES[("rsu", classe)], rng)
 
-    itens = [dict(chave=k, classe=c, janela=j, grupo=video_do_quadro(k)) for k, c, j in selecionados]
+    itens = [dict(chave=k, classe=c, janela=j, tipo=t, grupo=video_do_quadro(k)) for k, c, j, t in selecionados]
     particoes = separar_por_grupo(itens, seed)
     registros = []
     for it, part in zip(itens, particoes):
         q = quadros[it["chave"]]
         quadro = normalizar_quadro(Image.open(q["arquivo"]).convert("RGB"), q["modo"])
-        janela = ajustar_a_area_util(it["janela"], area_util(quadro))
+        util = area_util(quadro)
+        if it["tipo"] == "inteiro":  # retangulo 16:9 (sem tarjas), achatado para quadrado como na inferencia
+            x0, y0, x1, y1 = it["janela"]
+            janela = (max(x0, util[0]), max(y0, util[1]), min(x1, util[2]), min(y1, util[3]))
+        else:
+            janela = ajustar_a_area_util(it["janela"], util)
         recorte = quadro.crop(tuple(int(round(v)) for v in janela))
         stem = Path(it["chave"]).stem.replace("_jpg", "")
-        nome = f"images/{it['classe']}/rsu_{stem}.jpg"
+        sufixo = "" if it["tipo"] == "recorte" else f"_{it['tipo']}"
+        nome = f"images/{it['classe']}/rsu_{stem}{sufixo}.jpg"
         salvar_quadrado(recorte, out / nome)
         registros.append(dict(arquivo=nome, classe=it["classe"], fonte="rsu",
-                              grupo=it["grupo"], particao=part, origem=it["chave"]))
+                              grupo=it["grupo"], particao=part, origem=f"{it['chave']} ({it['tipo']})"))
     return registros
 
 
@@ -435,8 +490,12 @@ def gravar_mapeamento(destino: Path) -> None:
         ("GIGO", "apenas litter", "(descartada)", "lixo miudo solto; nao e lixo acumulado"),
         ("Montevideo", "clean", "sem_problema", "conteiner limpo"),
         ("Montevideo", "dirty", "lixeira_transbordando", "conteiner sujo/transbordando"),
-        ("RSU (Roboflow)", "quadro sem nenhuma caixa em nenhum projeto", "sem_problema", "recorte aleatorio"),
-    ] + [("RSU (Roboflow)", k, v, "recorte em volta da maior caixa da classe") for k, v in MAPA_RSU.items()]
+        ("RSU (Roboflow)", "quadro sem nenhuma caixa em nenhum projeto", "sem_problema",
+         "recorte aleatorio + quadro inteiro"),
+        ("RSU (Roboflow)", "trecho de quadro anotado sem nenhuma caixa", "sem_problema",
+         "janela grande que nao encosta em nenhuma caixa"),
+    ] + [("RSU (Roboflow)", k, v, "recorte justo e recorte aberto em volta da caixa da classe")
+         for k, v in MAPA_RSU.items()]
     destino.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(linhas, columns=["fonte", "rotulo_original", "classe_projeto", "observacao"]) \
         .to_csv(destino, index=False, encoding="utf-8")

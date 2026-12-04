@@ -17,7 +17,7 @@
     "sem_residual": false,
     "sem_pesos_classe": false,
     "seed": 42,
-    "workers": 3,
+    "workers": 0,
     "max_lotes": null,
     "nome": "principal"
   },
@@ -27,30 +27,30 @@
   "sistema": "Windows-11-10.0.26300-SP0",
   "torch": "2.14.1+cu126",
   "parametros_treinaveis": 2408614,
-  "imagens_treino": 7094,
-  "imagens_validacao": 1487,
+  "imagens_treino": 10238,
+  "imagens_validacao": 1890,
   "media_rgb": [
-    0.4568637764709509,
-    0.44149021026014745,
-    0.4061237942087298
+    0.4709752960349448,
+    0.4552746688218387,
+    0.4226593045048395
   ],
   "desvio_rgb": [
-    0.24083049119730254,
-    0.23914596900015306,
-    0.2543772886613137
+    0.23547798292641942,
+    0.23589205110036607,
+    0.2580363322216872
   ],
   "pesos_classe": [
-    0.6065,
-    0.5554,
-    0.8324,
-    0.6256,
-    2.5985,
-    0.7816
+    0.402,
+    0.8177,
+    0.6408,
+    0.9466,
+    2.0318,
+    1.161
   ],
-  "epocas_executadas": 49,
-  "melhor_epoca": 37,
-  "melhor_val_f1_macro": 0.7687260681966653,
-  "val_acc_na_melhor_epoca": 0.7700067249495629,
-  "tempo_treino_min": 76.6,
+  "epocas_executadas": 59,
+  "melhor_epoca": 47,
+  "melhor_val_f1_macro": 0.7198966709638124,
+  "val_acc_na_melhor_epoca": 0.7306878306878307,
+  "tempo_treino_min": 88.3,
   "modelo_salvo": "G:\\Meu Drive\\UCP\\Inteligência Artificial\\Projeto Final\\projeto_ia\\models\\modelo_treinado.pt"
 }

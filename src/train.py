@@ -192,6 +192,10 @@ def main():
         print(f"epoca {epoca:3d} | lr {lr_atual:.2e} | treino perda {tr[0]:.3f} acc {tr[1]:.3f} f1 {tr[2]:.3f}"
               f" | val perda {va[0]:.3f} acc {va[1]:.3f} f1 {va[2]:.3f} | {time.time() - t0:.0f}s{marca}",
               flush=True)
+        # Grava o historico a cada epoca: se o treino for interrompido, o registro nao se perde.
+        pd.DataFrame(historico).to_csv(
+            args.resultados / f"{'' if args.nome == 'principal' else args.nome + '_'}historico_treino.csv",
+            index=False)
         if sem_melhora >= args.paciencia:
             print(f"Early stopping: {args.paciencia} epocas sem melhorar o F1 de validacao.")
             break

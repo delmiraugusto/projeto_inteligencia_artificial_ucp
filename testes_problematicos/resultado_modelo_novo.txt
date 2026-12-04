@@ -1,0 +1,34 @@
+﻿==============================================================================
+Imagem: testes_problematicos\3.png
+Classe prevista: lixeira_transbordando  (confiança 45.2%)
+Top-3: lixeira_transbordando 45.2% | lixo_acumulado 33.0% | sem_problema 8.1%
+!! Baixa confiança (< 0.60): recomenda-se revisão humana.
+Responsável: Comdep - frequência e capacidade da coleta.
+Ação sugerida: Solicitar coleta à Comdep e avaliar aumento da frequência ou da capacidade naquele ponto.
+Provável infração de quem descartou: não
+Obs.: Em regra indica insuficiência do serviço de coleta, não infração do cidadão. Danificar ou remover lixeira pública é infração (Lei 7.268/2014, art. 2º-A: multa de 5 UFPE).
+(Informação legal de caráter informativo; a autuação depende de fiscalização do órgão competente.)
+==============================================================================
+Imagem: testes_problematicos\4.png
+Classe prevista: sem_problema  (confiança 44.9%)
+Top-3: sem_problema 44.9% | lixo_acumulado 23.3% | volumosos 18.5%
+!! Baixa confiança (< 0.60): recomenda-se revisão humana.
+Ação sugerida: Nenhuma ação necessária.
+Provável infração de quem descartou: não
+(Informação legal de caráter informativo; a autuação depende de fiscalização do órgão competente.)
+==============================================================================
+Imagem: testes_problematicos\5.png
+Classe prevista: lixeira_transbordando  (confiança 67.6%)
+Top-3: lixeira_transbordando 67.6% | restos_de_poda 19.9% | sem_problema 10.5%
+Responsável: Comdep - frequência e capacidade da coleta.
+Ação sugerida: Solicitar coleta à Comdep e avaliar aumento da frequência ou da capacidade naquele ponto.
+Provável infração de quem descartou: não
+Obs.: Em regra indica insuficiência do serviço de coleta, não infração do cidadão. Danificar ou remover lixeira pública é infração (Lei 7.268/2014, art. 2º-A: multa de 5 UFPE).
+(Informação legal de caráter informativo; a autuação depende de fiscalização do órgão competente.)
+==============================================================================
+Imagem: testes_problematicos\6.png
+Classe prevista: sem_problema  (confiança 77.0%)
+Top-3: sem_problema 77.0% | lixeira_transbordando 14.4% | restos_de_poda 3.7%
+Ação sugerida: Nenhuma ação necessária.
+Provável infração de quem descartou: não
+(Informação legal de caráter informativo; a autuação depende de fiscalização do órgão competente.)

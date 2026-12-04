@@ -6,7 +6,8 @@ Pre-processamento:
     (calcular no conjunto todo vazaria informacao da validacao/teste).
   - Treino: data augmentation para a rede nao decorar as fotos:
       recorte aleatorio (RandomResizedCrop), espelhamento horizontal,
-      rotacao pequena e variacao leve de brilho/contraste/saturacao.
+      rotacao pequena, variacao leve de brilho/contraste/saturacao e, as vezes,
+      borrao ou perda de resolucao (para a nitidez da foto nao virar pista da classe).
   - Validacao/teste/inferencia: so redimensiona e normaliza (nada aleatorio).
 """
 
@@ -71,6 +72,10 @@ def transform_treino(tamanho: int, media, desvio, aumentar: bool = True):
         T.RandomHorizontalFlip(),
         T.RandomRotation(10),
         T.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2, hue=0.02),
+        # Cada fonte tem uma "qualidade" de imagem (video borrado, Street View, celular
+        # nitido). Borrar ou baixar a resolucao ao acaso tira da rede essa pista falsa.
+        T.RandomApply([T.GaussianBlur(5, sigma=(0.3, 1.5))], p=0.25),
+        T.RandomApply([T.Resize(tamanho // 2), T.Resize((tamanho, tamanho))], p=0.25),
         T.ToTensor(),
         T.Normalize(media, desvio),
     ])
