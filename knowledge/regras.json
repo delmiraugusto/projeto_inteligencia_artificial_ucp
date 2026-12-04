@@ -1,0 +1,155 @@
+{
+  "_sobre": "Base de conhecimento ESTATICA usada pelo predict.py. A rede neural so classifica a imagem; as informacoes abaixo NAO sao aprendidas pela rede: sao consultadas pela classe prevista. Textos legais conferidos nas fontes oficiais em 03/12/2026 (links em 'normas').",
+  "versao": "2026-12-03",
+  "aviso": "Informação legal de caráter informativo; a autuação depende de fiscalização do órgão competente.",
+  "ufpe": {
+    "valor_reais": null,
+    "ano_referencia": null,
+    "observacao": "A multa é expressa em UFPE (Unidade Fiscal de Petrópolis), atualizada anualmente. Para mostrar o valor em reais, informe o valor vigente com --ufpe-reais e --ano-ufpe no predict.py."
+  },
+  "normas": {
+    "lei_7268": {
+      "curto": "Lei Municipal 7.268/2014 (Petrópolis)",
+      "titulo": "Lei Municipal nº 7.268/2014 de Petrópolis (Programa \"Petrópolis Sem Lixo\"), alterada pela Lei nº 7.597/2017",
+      "link": "https://sapl.petropolis.rj.leg.br/ta/359/text"
+    },
+    "conama_307": {
+      "curto": "Resolução CONAMA 307/2002",
+      "titulo": "Resolução CONAMA nº 307/2002 (resíduos da construção civil), com redação da Resolução nº 448/2012",
+      "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=305"
+    },
+    "pnrs": {
+      "curto": "Lei 12.305/2010 (PNRS)",
+      "titulo": "Lei Federal nº 12.305/2010 (Política Nacional de Resíduos Sólidos)",
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm"
+    },
+    "decreto_6514": {
+      "curto": "Decreto 6.514/2008",
+      "titulo": "Decreto Federal nº 6.514/2008 (infrações administrativas ambientais)",
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6514.htm"
+    },
+    "lei_9605": {
+      "curto": "Lei 9.605/1998",
+      "titulo": "Lei Federal nº 9.605/1998 (Lei de Crimes Ambientais)",
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+    }
+  },
+  "multa_municipal": {
+    "inicial_ufpe": 0.5,
+    "acrescimo_ufpe_por_reincidencia_ou_agravante": 1,
+    "dispositivos": "Lei 7.268/2014, arts. 6º-A, 6º-B e 6º-C",
+    "texto": "Multa inicial de 0,5 UFPE, acrescida de 1 UFPE por reincidência e/ou agravante (art. 6º-A). Agravantes incluem reincidência, risco à saúde pública, risco aos profissionais da coleta e entupimento de bueiros (art. 6º-B). Desconto de 20% se paga nos primeiros 15 dias (art. 6º-C, §1º).",
+    "observacao": "Em 2023 a Câmara Municipal aprovou projeto elevando a multa inicial para 10 UFPE; até 03/12/2026 o texto consolidado da lei ainda mostrava 0,5 UFPE e não localizamos a sanção. Confira o texto vigente antes de usar."
+  },
+  "fiscalizacao": "Órgão fiscalizador das posturas municipais (Lei 7.268/2014, art. 3º).",
+  "classes": {
+    "sem_problema": {
+      "descricao": "Rua, calçada ou contêiner sem lixo aparente.",
+      "responsavel": null,
+      "acao_sugerida": "Nenhuma ação necessária.",
+      "infracao": false,
+      "base_legal": [],
+      "multa": null,
+      "observacao": null
+    },
+    "lixo_acumulado": {
+      "descricao": "Sacos de lixo, papelão ou lixo doméstico acumulado em local público.",
+      "responsavel": "Comdep - Companhia Municipal de Desenvolvimento de Petrópolis (coleta de lixo e limpeza urbana).",
+      "acao_sugerida": "Solicitar recolhimento à Comdep; se for descarte irregular, encaminhar à fiscalização de posturas.",
+      "infracao": "depende",
+      "base_legal": [
+        {
+          "norma": "lei_7268",
+          "dispositivo": "art. 2º, caput",
+          "resumo": "considera-se ato de poluição a local público, o lançamento ou abandono de quaisquer objetos que possam ser caracterizados como lixo ou entulho"
+        },
+        {
+          "norma": "lei_7268",
+          "dispositivo": "art. 2º, §1º, III",
+          "resumo": "local público inclui ruas, avenidas, praças, passeios (calçadas), rios e demais bens de uso comum"
+        },
+        {
+          "norma": "pnrs",
+          "dispositivo": "art. 47, II",
+          "resumo": "é proibido o lançamento in natura a céu aberto de resíduos sólidos"
+        }
+      ],
+      "multa": "municipal",
+      "observacao": "Sacos deixados no ponto e no horário da coleta regular não são infração; lixo abandonado fora desse padrão configura descarte irregular."
+    },
+    "entulho": {
+      "descricao": "Restos de obra em via pública: tijolo, concreto, madeira, ferragens, vidro.",
+      "responsavel": "O gerador do resíduo é o responsável pela destinação (CONAMA 307/2002); a remoção em via pública é feita pela Comdep.",
+      "acao_sugerida": "Encaminhar à fiscalização de posturas e solicitar remoção à Comdep.",
+      "infracao": true,
+      "base_legal": [
+        {
+          "norma": "lei_7268",
+          "dispositivo": "art. 2º, caput e §1º, II",
+          "resumo": "entulho: os restos de alvenaria, concreto, madeiras, ferragens, vidros e similares; seu abandono em local público é ato de poluição"
+        },
+        {
+          "norma": "conama_307",
+          "dispositivo": "art. 4º, §1º",
+          "resumo": "os resíduos da construção civil não poderão ser dispostos em áreas de bota-fora, encostas, corpos d'água, lotes vagos"
+        },
+        {
+          "norma": "pnrs",
+          "dispositivo": "art. 47, II",
+          "resumo": "é proibido o lançamento in natura a céu aberto de resíduos sólidos"
+        },
+        {
+          "norma": "decreto_6514",
+          "dispositivo": "art. 62, V e X (casos graves, esfera ambiental)",
+          "resumo": "lançar resíduos sólidos em desacordo com as exigências legais; multa de R$ 5 mil a R$ 50 milhões (art. 61)"
+        }
+      ],
+      "multa": "municipal",
+      "observacao": "Em casos graves (poluição com risco à saúde), também pode haver enquadramento ambiental federal (Decreto 6.514/2008, art. 62; Lei 9.605/1998, art. 54, §2º, V)."
+    },
+    "volumosos": {
+      "descricao": "Móveis, colchões, eletrodomésticos e outros objetos volumosos abandonados.",
+      "responsavel": "Comdep - remoção de volumosos em via pública.",
+      "acao_sugerida": "Solicitar remoção à Comdep; se abandonado em local público, encaminhar à fiscalização de posturas.",
+      "infracao": "depende",
+      "base_legal": [
+        {
+          "norma": "lei_7268",
+          "dispositivo": "art. 2º, caput e §1º, I",
+          "resumo": "lixo é tudo aquilo que se deita fora; seu abandono em local público é ato de poluição"
+        }
+      ],
+      "multa": "municipal",
+      "observacao": "É infração se o objeto foi abandonado em local público; não é se estiver aguardando um recolhimento agendado com o serviço municipal."
+    },
+    "restos_de_poda": {
+      "descricao": "Galhos, folhagem e restos de poda acumulados na rua ou calçada.",
+      "responsavel": "Comdep - recolhimento de resíduos de poda.",
+      "acao_sugerida": "Solicitar recolhimento à Comdep; se descartado irregularmente, encaminhar à fiscalização de posturas.",
+      "infracao": "depende",
+      "base_legal": [
+        {
+          "norma": "lei_7268",
+          "dispositivo": "art. 2º, §1º, I",
+          "resumo": "a definição de lixo inclui restos de poda"
+        },
+        {
+          "norma": "lei_7268",
+          "dispositivo": "art. 2º, caput",
+          "resumo": "o abandono de lixo em local público é ato de poluição"
+        }
+      ],
+      "multa": "municipal",
+      "observacao": "Galhos caídos naturalmente (chuva, vento) não são infração de ninguém; restos de poda deixados na rua por quem podou são."
+    },
+    "lixeira_transbordando": {
+      "descricao": "Contêiner ou lixeira cheia, transbordando ou com lixo ao redor.",
+      "responsavel": "Comdep - frequência e capacidade da coleta.",
+      "acao_sugerida": "Solicitar coleta à Comdep e avaliar aumento da frequência ou da capacidade naquele ponto.",
+      "infracao": false,
+      "base_legal": [],
+      "multa": null,
+      "observacao": "Em regra indica insuficiência do serviço de coleta, não infração do cidadão. Danificar ou remover lixeira pública é infração (Lei 7.268/2014, art. 2º-A: multa de 5 UFPE)."
+    }
+  }
+}

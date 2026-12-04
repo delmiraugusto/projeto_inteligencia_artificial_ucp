@@ -1,0 +1,15 @@
+fonte,rotulo_original,classe_projeto,observacao
+GIGO,garbage=0,sem_problema,rua sem nenhum tipo de lixo
+GIGO,bulkywaste=1,volumosos,tem volumoso (com ou sem outros rotulos)
+GIGO,"garbagebag=1 ou cardboard=1, sem bulkywaste",lixo_acumulado,
+GIGO,apenas litter,(descartada),lixo miudo solto; nao e lixo acumulado
+Montevideo,clean,sem_problema,conteiner limpo
+Montevideo,dirty,lixeira_transbordando,conteiner sujo/transbordando
+RSU (Roboflow),quadro sem nenhuma caixa em nenhum projeto,sem_problema,recorte aleatorio
+RSU (Roboflow),entulho_de_construcao,entulho,recorte em volta da maior caixa da classe
+RSU (Roboflow),construction_debris_and_materials,entulho,recorte em volta da maior caixa da classe
+RSU (Roboflow),restos_podas_de_arvore,restos_de_poda,recorte em volta da maior caixa da classe
+RSU (Roboflow),galhada,restos_de_poda,recorte em volta da maior caixa da classe
+RSU (Roboflow),lixo,lixo_acumulado,recorte em volta da maior caixa da classe
+RSU (Roboflow),lixo_em_local_inapropriado,lixo_acumulado,recorte em volta da maior caixa da classe
+RSU (Roboflow),improperly_disposed_waste,lixo_acumulado,recorte em volta da maior caixa da classe

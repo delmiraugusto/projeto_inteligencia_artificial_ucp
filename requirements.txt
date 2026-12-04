@@ -1,0 +1,18 @@
+# Versões usadas no desenvolvimento (Python 3.12).
+# PyTorch com GPU NVIDIA: instale torch/torchvision pelo índice do PyTorch, por exemplo
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+# Sem GPU (ou Mac), `pip install -r requirements.txt` instala a versão para CPU/MPS.
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.5.4
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pillow==13.0.0
+
+# Preparação dos dados (só para reproduzir o dataset)
+ImageHash==4.3.2
+requests==2.34.2
+python-dotenv==1.2.4
+kaggle==2.2.5
+six==1.17.0

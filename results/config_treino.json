@@ -1,0 +1,56 @@
+{
+  "experimento": "principal",
+  "argumentos": {
+    "imagens": "C:\\ia\\data\\processed",
+    "splits": "G:\\Meu Drive\\UCP\\Inteligência Artificial\\Projeto Final\\projeto_ia\\data\\splits",
+    "saida": "G:\\Meu Drive\\UCP\\Inteligência Artificial\\Projeto Final\\projeto_ia\\models\\modelo_treinado.pt",
+    "resultados": "G:\\Meu Drive\\UCP\\Inteligência Artificial\\Projeto Final\\projeto_ia\\results",
+    "tamanho": 160,
+    "epocas": 60,
+    "lote": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0005,
+    "label_smoothing": 0.05,
+    "dropout": 0.3,
+    "paciencia": 12,
+    "sem_augmentation": false,
+    "sem_residual": false,
+    "sem_pesos_classe": false,
+    "seed": 42,
+    "workers": 3,
+    "max_lotes": null,
+    "nome": "principal"
+  },
+  "dispositivo": "cuda",
+  "gpu": "NVIDIA GeForce GTX 1060 6GB",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "torch": "2.14.1+cu126",
+  "parametros_treinaveis": 2408614,
+  "imagens_treino": 7094,
+  "imagens_validacao": 1487,
+  "media_rgb": [
+    0.4568637764709509,
+    0.44149021026014745,
+    0.4061237942087298
+  ],
+  "desvio_rgb": [
+    0.24083049119730254,
+    0.23914596900015306,
+    0.2543772886613137
+  ],
+  "pesos_classe": [
+    0.6065,
+    0.5554,
+    0.8324,
+    0.6256,
+    2.5985,
+    0.7816
+  ],
+  "epocas_executadas": 49,
+  "melhor_epoca": 37,
+  "melhor_val_f1_macro": 0.7687260681966653,
+  "val_acc_na_melhor_epoca": 0.7700067249495629,
+  "tempo_treino_min": 76.6,
+  "modelo_salvo": "G:\\Meu Drive\\UCP\\Inteligência Artificial\\Projeto Final\\projeto_ia\\models\\modelo_treinado.pt"
+}

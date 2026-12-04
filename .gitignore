@@ -1,0 +1,18 @@
+desktop.ini
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+.env
+api key.txt
+kaggle.json
+
+data/raw/
+data/processed/
+
+models/smoke.pt
+models/exp_*.pt
