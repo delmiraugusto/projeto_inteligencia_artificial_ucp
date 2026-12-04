@@ -1,0 +1,38 @@
+Imagem: testes_problematicos\3.png
+Classe prevista: lixeira_transbordando  (confiança 82.4%)
+Top-3: lixeira_transbordando 82.4% | sem_problema 8.6% | volumosos 3.2%
+Responsável: Comdep - frequência e capacidade da coleta.
+Ação sugerida: Solicitar coleta à Comdep e avaliar aumento da frequência ou da capacidade naquele ponto.
+Provável infração de quem descartou: não
+Obs.: Em regra indica insuficiência do serviço de coleta, não infração do cidadão. Danificar ou remover lixeira pública é infração (Lei 7.268/2014, art. 2º-A: multa de 5 UFPE).
+(Informação legal de caráter informativo; a autuação depende de fiscalização do órgão competente.)
+==============================================================================
+Imagem: testes_problematicos\4.png
+Classe prevista: volumosos  (confiança 46.8%)
+Top-3: volumosos 46.8% | lixo_acumulado 24.3% | sem_problema 18.4%
+!! Baixa confiança (< 0.60): recomenda-se revisão humana.
+Responsável: Comdep - remoção de volumosos em via pública.
+Ação sugerida: Solicitar remoção à Comdep; se abandonado em local público, encaminhar à fiscalização de posturas.
+Provável infração de quem descartou: depende do contexto
+  - Lei Municipal 7.268/2014 (Petrópolis), art. 2º, caput e §1º, I: lixo é tudo aquilo que se deita fora; seu abandono em local público é ato de poluição
+Multa: Multa inicial de 0,5 UFPE, acrescida de 1 UFPE por reincidência e/ou agravante (art. 6º-A). Agravantes incluem reincidência, risco à saúde pública, riscoaos profissionais da coleta e entupimento de bueiros (art. 6º-B). Desconto de 20% se paga nos primeiros 15 dias (art. 6º-C, §1º).
+Obs.: É infração se o objeto foi abandonado em local público; não é se estiver aguardando um recolhimento agendado com o serviço municipal.
+(Informação legal de caráter informativo; a autuação depende de fiscalização do órgão competente.)
+==============================================================================
+Imagem: testes_problematicos\5.png
+Classe prevista: lixeira_transbordando  (confiança 97.2%)
+Top-3: lixeira_transbordando 97.2% | sem_problema 1.0% | volumosos 0.7%
+Responsável: Comdep - frequência e capacidade da coleta.
+Ação sugerida: Solicitar coleta à Comdep e avaliar aumento da frequência ou da capacidade naquele ponto.
+Provável infração de quem descartou: não
+Obs.: Em regra indica insuficiência do serviço de coleta, não infração do cidadão. Danificar ou remover lixeira pública é infração (Lei 7.268/2014, art. 2º-A: multa de 5 UFPE).
+(Informação legal de caráter informativo; a autuação depende de fiscalização do órgão competente.)
+==============================================================================
+Imagem: testes_problematicos\6.png
+Classe prevista: lixeira_transbordando  (confiança 62.9%)
+Top-3: lixeira_transbordando 62.9% | sem_problema 32.1% | restos_de_poda 2.4%
+Responsável: Comdep - frequência e capacidade da coleta.
+Ação sugerida: Solicitar coleta à Comdep e avaliar aumento da frequência ou da capacidade naquele ponto.
+Provável infração de quem descartou: não
+Obs.: Em regra indica insuficiência do serviço de coleta, não infração do cidadão. Danificar ou remover lixeira pública é infração (Lei 7.268/2014, art. 2º-A: multa de 5 UFPE).
+(Informação legal de caráter informativo; a autuação depende de fiscalização do órgão competente.)
